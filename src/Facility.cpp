@@ -73,7 +73,50 @@ void FacilityDatabase::searchByCategory(
             matches++;
         }
     }
+void FacilityDatabase::categoryReport() const {
+    if (facilities.empty()) {
+        cout << "No facilities available.\n";
+        cout << "Total facilities: 0\n";
+        return;
+    }
 
+    vector<string> categories;
+
+    for (const Facility& f : facilities) {
+        bool found = false;
+
+        for (const string& category : categories) {
+            if (normalize(category) == normalize(f.category)) {
+                found = true;
+                break;
+            }
+        }
+
+        if (found == false) {
+            categories.push_back(f.category);
+        }
+    }
+
+    cout << "\n===== FACILITY CATEGORY REPORT =====\n";
+
+    for (const string& category : categories) {
+        int count = 0;
+
+        for (const Facility& f : facilities) {
+            if (normalize(f.category) == normalize(category)) {
+                count++;
+            }
+        }
+
+        double percentage = (100.0 * count) / facilities.size();
+
+        cout << category << ": " << count
+             << " (" << fixed << setprecision(1)
+             << percentage << "%)\n";
+    }
+
+    cout << "Total facilities: " << facilities.size() << "\n";
+}
     if (matches == 0) {
         cout << "No facilities found in category: "
              << category << "\n";
