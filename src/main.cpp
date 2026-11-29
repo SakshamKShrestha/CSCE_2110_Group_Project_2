@@ -288,7 +288,7 @@ void categoryReport(const FacilityDatabase& database) {
     for (const Facility& f : facilities) {
         int index = -1;
 
-        for (int i = 0; i < categories.size(); i++) {
+        for (std::size_t i = 0; i < categories.size(); i++) {
             if (sameText(categories[i], f.category)) {
                 index = i;
                 break;
@@ -308,7 +308,7 @@ void categoryReport(const FacilityDatabase& database) {
          << setw(12) << "Count"
          << "Percentage\n";
 
-    for (int i = 0; i < categories.size(); i++) {
+    for (std::size_t i = 0; i < categories.size(); i++) {
         double percentage =
             (counts[i] * 100.0) / facilities.size();
 
