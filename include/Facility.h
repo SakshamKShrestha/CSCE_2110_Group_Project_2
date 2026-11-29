@@ -26,6 +26,8 @@ private:
     void searchByName(const string& name) const;
 
 void searchByCategory(const string& category) const;
+
+void categoryReport() const;
 int getTotal() const;
 
 const vector<Facility>& getFacilities() const;
