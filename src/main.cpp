@@ -88,6 +88,15 @@ vector<string> loadBuildings(string filename) {
 
         if (name.empty() || name[0] == '#')
             continue;
+// Reject building records containing multiple fields.
+if (name.find('|') != string::npos) {
+    cout << "WARNING: " << filename
+         << ", line " << lineNumber
+         << ": incorrect number of fields\n";
+
+    rejected++;
+    continue;
+}
 
         bool duplicate = false;
 
@@ -218,7 +227,13 @@ void loadFacilities(
                 break;
             }
         }
-
+// Preserve the spelling of the first accepted category.
+for (const Facility& existing : database.getFacilities()) {
+    if (sameText(existing.category, f.category)) {
+        f.category = existing.category;
+        break;
+    }
+}
         if (!hashTable.insert(f)) {
             cout << "WARNING: " << filename
                  << ", line " << lineNumber
