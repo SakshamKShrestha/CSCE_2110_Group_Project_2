@@ -25,7 +25,7 @@ record loading and validation, a custom hash function with collision handling, f
 duplicate ID detection, and facility searches by name and category.
 - Shared work: Developed and tested the facility management functions for integration with the 
 campus graph and department tree modules.
-
+-added linear search + reject for final 
 
 Saksham K. Shrestha
 - Module B: Campus graph (CampusGraph). Implemented building and connection loading, case-insensitive
