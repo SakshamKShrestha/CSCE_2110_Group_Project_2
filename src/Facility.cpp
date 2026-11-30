@@ -62,6 +62,7 @@ if (matches == 0) {
 
     cout << "Matches: " << matches << "\n";
 }
+
 void FacilityDatabase::searchByCategory(
     const string& category) const {
 
@@ -73,6 +74,16 @@ void FacilityDatabase::searchByCategory(
             matches++;
         }
     }
+
+    if (matches == 0) {
+        cout << "No facilities found in category: "
+             << category << "\n";
+    }
+
+    cout << "Matches: " << matches << "\n";
+}
+
+
 void FacilityDatabase::categoryReport() const {
     if (facilities.empty()) {
         cout << "No facilities available.\n";
@@ -117,14 +128,6 @@ void FacilityDatabase::categoryReport() const {
 
     cout << "Total facilities: " << facilities.size() << "\n";
 }
-    if (matches == 0) {
-        cout << "No facilities found in category: "
-             << category << "\n";
-    }
-
-    cout << "Matches: " << matches << "\n";
-}
-
 int FacilityDatabase::getTotal() const {
     return facilities.size();
 }

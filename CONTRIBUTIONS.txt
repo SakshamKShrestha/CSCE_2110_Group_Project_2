@@ -44,3 +44,12 @@ defined, so the project did not compile. The menu loop also quit on invalid inpu
 because the choice was set to 0. Fixes: added the brace, added a trim and lowercase
 normalize helper, and reset the choice to -1 on bad input. Jay was told about the
 findings and the fixes were merged.
+
+Saksham implemented Module B, which includes the campus graph, BFS reachability, 
+shortest-path navigation, and graph connectivity report. I reviewed the integration 
+of my module in main.cpp and examined the Facility module while investigating compilation 
+issues. During development, I identified and corrected an issue with input file 
+extensions that prevented the graph data from loading correctly. I also created and ran 
+additional tests for invalid connections, empty and missing files, Windows line endings, 
+shortest-path tie-breaking, and graph connectivity. These tests helped verify that my module 
+meets the Final Project requirements.
