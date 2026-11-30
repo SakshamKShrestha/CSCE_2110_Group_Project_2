@@ -279,3 +279,162 @@ Actual: "Warning: departments.txt, line 4: duplicate department name", "line 5:
         "    College #2"; preorder prints "University -> College #2"; Total
         departments: 2, Leaf departments: 1, Tree height: 1.
 Result: PASS
+
+
+Test 43: Custom BFS Tie-Breaking and Highest-Degree Tie
+Input:
+- testdata/graph_ties/buildings.txt
+- testdata/graph_ties/connections.txt
+- Shortest path from A to D
+
+Expected:
+- 4 buildings and 4 connections accepted
+- BFS shortest path: A -> C -> D
+- Path length: 2 connections
+- Highest degree: 2 (A, B, C, D)
+- Isolated buildings: None
+- Connected components: 1
+
+Actual:
+- 4 buildings and 4 connections accepted
+- BFS shortest path: A -> C -> D
+- Path length: 2 connections
+- Highest degree: 2 (A, B, C, D)
+- Isolated buildings: None
+- Connected components: 1
+
+Result: PASS
+
+
+Module B — Additional Shortest-Path Edge Cases
+
+Test 44: Same Starting and Destination Building
+Input: Library -> Library
+Expected: Display Library with 0 connections.
+Actual: Displayed Library with 0 connections.
+Result: PASS
+
+Test 45: Unknown Starting Building
+Input: Unknown Building -> Library
+Expected: Display "Unknown building: Unknown Building".
+Actual: Displayed "Unknown building: Unknown Building".
+Result: PASS
+
+Test 46: Unknown Destination Building
+Input: Library -> Unknown Building
+Expected: Display "Unknown building: Unknown Building".
+Actual: Displayed "Unknown building: Unknown Building".
+Result: PASS
+
+
+Module B — Invalid Graph Data Test
+
+Test 47: Duplicate Buildings and Invalid Connections
+Input:
+- testdata/graph_invalid/buildings.txt
+- testdata/graph_invalid/connections.txt
+
+Expected:
+- 4 buildings accepted, 1 duplicate rejected
+- 3 connections accepted, 5 invalid connections rejected
+- Warnings include filename, line number, and reason
+- Highest degree: 2 (Library and Student Union)
+- Connected components: 1
+- Program does not crash
+
+Actual:
+- 4 buildings accepted, 1 rejected
+- 3 connections accepted, 5 rejected
+- Warnings identify duplicate connections, unknown building,
+  self-connection, empty field, and invalid field count
+- Highest degree: 2 (Library and Student Union)
+- Connected components: 1
+- Program completed without crashing
+
+Result: PASS
+
+
+Module B — Empty Graph Test
+
+Test 48: Empty Buildings and Connections Files
+Input:
+- testdata/graph_empty/buildings.txt
+- testdata/graph_empty/connections.txt
+
+Expected:
+- 0 buildings accepted, 0 rejected
+- 0 connections accepted, 0 rejected
+- Display a clear message when no buildings exist
+- BFS and shortest path report unknown buildings
+- Total buildings: 0
+- Total connections: 0
+- Connected components: 0
+- No crashes
+
+Actual:
+- 0 buildings accepted, 0 rejected
+- 0 connections accepted, 0 rejected
+- Displayed "No buildings are loaded."
+- BFS and shortest path displayed "Unknown building: Library"
+- Total buildings: 0
+- Total connections: 0
+- Connected components: 0
+- Program completed without crashing
+
+Result: PASS
+
+
+Module B — Windows Line Endings and Whitespace Test
+
+Test 49: Windows Line Endings, Whitespace, and Case-Insensitive Matching
+Input:
+- testdata/graph_windows/buildings.txt
+- testdata/graph_windows/connections.txt
+- BFS from "  library  "
+- Shortest path from "LIBRARY" to "gym"
+
+Expected:
+- 3 buildings accepted, 0 rejected
+- 2 connections accepted, 0 rejected
+- BFS reaches 3 of 3 buildings
+- Shortest path: Library -> Student Union -> Gym
+- Number of connections: 2
+- Connected components: 1
+
+Actual:
+- 3 buildings accepted, 0 rejected
+- 2 connections accepted, 0 rejected
+- BFS reached 3 of 3 buildings
+- Shortest path: Library -> Student Union -> Gym
+- Number of connections: 2
+- Connected components: 1
+
+Result: PASS
+
+
+Module B — Missing File Test
+
+Test 50: Missing Buildings and Connections Files
+Input:
+- testdata/nonexistent/buildings.txt
+- testdata/nonexistent/connections.txt
+
+Expected:
+- Errors identifying both missing filenames
+- Both load summaries: 0 accepted, 0 rejected
+- Clear empty-graph message
+- Total buildings: 0
+- Total connections: 0
+- Connected components: 0
+- No crash
+
+Actual:
+- Errors identified both missing filenames
+- Both load summaries: 0 accepted, 0 rejected
+- Displayed "No buildings are loaded."
+- Total buildings: 0
+- Total connections: 0
+- Connected components: 0
+- Program returned to terminal without crashing
+
+Result: PASS

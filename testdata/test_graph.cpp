@@ -39,6 +39,15 @@ int main() {
     cout << "Index of library: "
          << graph.findBuilding("  library  ") << '\n';
 
+    cout << "\n===== TEST 10: SAME START AND DESTINATION =====\n";
+    graph.findShortestPath("Library", "Library");
+
+    cout << "\n===== TEST 11: UNKNOWN START =====\n";
+    graph.findShortestPath("Unknown Building", "Library");
+
+    cout << "\n===== TEST 12: UNKNOWN DESTINATION =====\n";
+    graph.findShortestPath("Library", "Unknown Building");
+
     cout << "\nAll test operations completed.\n";
     return 0;
 }
