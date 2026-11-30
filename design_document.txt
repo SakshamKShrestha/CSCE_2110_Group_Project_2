@@ -24,6 +24,11 @@ chaining using linked lists. It implies that there is no limit to the number of 
 A collision occurs whenever a new facility is placed into the bucket that is not empty. If duplicate IDs are detected, 
 collision count does not increase. There is facility searching functionality provided by the program based on the facility name and category.
 
+Separate chaining was chosen because it allows multiple facility records
+to occupy the same bucket without imposing a fixed facility limit.
+The table has 253 buckets, but its chains can continue growing as new
+facilities are inserted, so reaching 253 entries does not make the table full.
+
 Module C: Department General Tree
 Author: Noah Vargas
 
@@ -43,3 +48,4 @@ Program Organization
 The program is divided into separate modules: Facility, HashTable, CampusGraph, and DepartmentTree. Each module has its own 
 header and implementation files. The main.cpp file handles loading the four input files in the required order and provides 
 a menu to access the different functions. This modular structure makes the program easier to organize, test, and maintain.
+

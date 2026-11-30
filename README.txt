@@ -16,6 +16,26 @@ preorder, postorder and level-order traversals, and department statistics.
 main.cpp loads the four data files in order and runs an 18 option menu that connects
 all three modules.
 
+
+HASH TABLE (Module A)
+Facility IDs are stored in a custom hash table using separate chaining
+to handle collisions. The table has a capacity of 253 buckets.
+The hash function processes the characters of each uppercase facility ID
+using hash = (hash * 31 + character) % 253.
+Duplicate IDs are rejected. A collision is counted when an accepted
+facility ID is inserted into a nonempty bucket.
+
+CAMPUS GRAPH (Module B)
+The campus graph uses an adjacency list to represent buildings and their
+undirected connections. Each connection is stored for both buildings but
+is counted only once. Building and neighbor insertion order is preserved.
+BFS uses a queue and visited structure to find reachable buildings and
+their distances. Shortest-path BFS tracks parent buildings to reconstruct
+a route with the fewest connections. The connectivity report displays
+building and connection totals, highest-degree buildings, isolated
+buildings, and connected components.
+
+
 DEPARTMENT TREE (Module C)
 The department hierarchy is a general tree. Each node stores a department name, a pointer
 to its parent and a vector of child nodes, so a department can have any number of
